@@ -1,0 +1,6 @@
+beautifulsoup4==4.15.0
+prompt_toolkit==3.0.52
+reportlab==5.0.1
+requests==2.34.0
+rich==15.0.0
+pyinstaller==6.16.0

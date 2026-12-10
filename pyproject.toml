@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stw-lang"
+version = "2.0.2"
+description = "Human-friendly automation language and CLI by Santosh TechWorks"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Santosh Choubey" }]
+urls = { Homepage = "https://github.com/santoshtechworks108-collab/stw-lang", Repository = "https://github.com/santoshtechworks108-collab/stw-lang.git", Documentation = "https://github.com/santoshtechworks108-collab/stw-lang/blob/main/tutorial.md" }
+dependencies = [
+    "beautifulsoup4==4.15.0",
+    "prompt_toolkit==3.0.52",
+    "reportlab==5.0.1",
+    "requests==2.34.0",
+    "rich==15.0.0",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller==6.16.0"]
+desktop = ["PySide6>=6.7,<7"]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+stw = "stw_lang.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["stw_lang*"]
+
+[tool.setuptools.package-data]
+stw_lang = ["assets/*.png"]

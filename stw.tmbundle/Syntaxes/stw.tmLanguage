@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>fileTypes</key>
+	<array>
+		<string>stw</string>
+	</array>
+	<key>name</key>
+	<string>STW Script</string>
+	<key>patterns</key>
+	<array>
+		<dict>
+			<key>match</key>
+			<string>#.*$</string>
+			<key>name</key>
+			<string>comment.line.number-sign.stw</string>
+		</dict>
+		<dict>
+			<key>match</key>
+			<string>"(?:[^"\\]|\\.)*"</string>
+			<key>name</key>
+			<string>string.quoted.double.stw</string>
+		</dict>
+		<dict>
+			<key>match</key>
+			<string>\b(?i:ADD|APPEND|AS|CLEAR|CRT|DEL|DEVICE|DOCTOR|END|EXIT|FILE|GEN|HELP|INPUT|ON|QUIT|READ|REPORT|RESEARCH|RUN|SET|SHOW|TO|USE|WITH|WRITE)\b</string>
+			<key>name</key>
+			<string>keyword.control.stw</string>
+		</dict>
+	</array>
+	<key>scopeName</key>
+	<string>source.stw</string>
+</dict>
+</plist>

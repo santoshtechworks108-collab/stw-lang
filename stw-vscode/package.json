@@ -1,0 +1,37 @@
+{
+  "name": "stw-lang",
+  "displayName": "STW Lang",
+  "description": "Syntax highlighting and language support for STW Lang 2.0 (Santosh TechWorks).",
+  "version": "2.0.0",
+  "publisher": "santosh-techworks",
+  "author": "Santosh Choubey",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "",
+  "contributes": {
+    "languages": [
+      {
+        "id": "stw",
+        "aliases": [
+          "STW Lang",
+          "stw"
+        ],
+        "extensions": [
+          ".stw"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "stw",
+        "scopeName": "source.stw",
+        "path": "./syntaxes/stw.tmLanguage.json"
+      }
+    ]
+  }
+}

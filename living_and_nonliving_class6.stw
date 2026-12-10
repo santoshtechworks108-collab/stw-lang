@@ -1,0 +1,45 @@
+# ==============================================================================
+# STW Lang 2.0 Template: Automated Web Research & PDF Report Generator
+# Purpose: Researches a topic, refines markdown content, and builds a PDF report.
+# ==============================================================================
+
+# 1. Load required STW modules
+USE stwWebOperations
+USE stwPDFOperations
+USE stwOperations
+USE "Location\file" # It can be used to import any file for manupulation
+
+Alotment: # Allotment can be used to assign value to any built-in holders. Like "Topic" for search keywords and "Output_directory" for output path.
+Topic = "Quantum Computing Principles and Applications"
+Output_Directory = "outputs/quantum_research"
+
+SHOW "stw finds that user id querying for: " + Topic + "and wants the output in: " + Output_Directory
+SHOW "stw couldn't find the directory. " + Output_Directory
+
+# 3. Create target directory
+CRT FOLDER "[Output_Directory]"
+SHOW "Got it, command recieved to create directory: " + Output_Directory 
+SHOW "stw created " + Output_Directory + "succesfully"
+
+LLM ON
+
+# 4. Execute deep research, content refinement, and PDF generation
+Show "Sobha is refining the keywords of " + Topic + "for serving better results" 
+SHOW "Proccessed the Query to stwPipelines"
+
+RESEARCH Topic TO Output_Directory
+PRINT "Starting automated research on: " + Topic]
+SHOW " Crawling sites for data extractions "
+Show " Running the scrapper "
+Show " Cooking Delicious Beautiful soup "
+Show  " Reporter is adding your ingredients "
+Show "Serving Preview Soup"
+Show Topic+".md" "is generated"
+
+Show "Breaking the " Topic".md" into chunks to feed Sobha for further checks, refinement, formatting and final touch."
+SHOW "Sobha is Working..."
+
+# 5. Verify and open generated PDF report
+PRINT "Research workflow completed successfully."
+Print " Generated " Topic".md" and .pdf AT Output_Directory
+OPEN FILE "[Output_Directory]/Quantum_Computing_Principles_and_Applications_Report.pdf"
