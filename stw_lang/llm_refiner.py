@@ -64,16 +64,22 @@ Rules:
 
 
 class LLMRefiner:
-    """Client wrapper for sequential pre-scrape and post-Markdown LLM refinement."""
+    """Client wrapper for sequential pre-scrape, post-Markdown, and modular Sobha AI generation."""
 
     def __init__(self, config: LLMRefinerConfig | None = None) -> None:
         self.config = config or LLMRefinerConfig.from_env()
 
-    def _chat(self, system_prompt: str, user_prompt: str, max_tokens: int = 1400) -> str:
+    def _chat(
+            self,
+            system_prompt: str,
+            user_prompt: str,
+            max_tokens: int = 1400,
+            temperature: float | None = None,
+    ) -> str:
         endpoint = f"{self.config.base_url}/chat/completions"
         payload = {
             "model": self.config.model,
-            "temperature": self.config.temperature,
+            "temperature": self.config.temperature if temperature is None else temperature,
             "max_tokens": max_tokens,
             "messages": [
                 {"role": "system", "content": system_prompt},
@@ -96,6 +102,27 @@ class LLMRefiner:
         # Strip <think>...</think> blocks if using reasoning-tuned Qwen variants
         content = re.sub(r"<think>.*?</think>", "", content, flags=re.DOTALL).strip()
         return content
+
+    def generate_text(
+            self,
+            system_prompt: str,
+            user_prompt: str,
+            max_tokens: int = 256,
+            temperature: float | None = None,
+    ) -> str | None:
+        """Public helper for STW modules (e.g., stwJokes, stwStudySpace) to query Sobha AI safely."""
+        if not self.config.enabled:
+            return None
+        try:
+            text = self._chat(
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                max_tokens=max_tokens,
+                temperature=temperature,
+            )
+            return text.strip() or None
+        except (HTTPError, URLError, TimeoutError, ValueError, KeyError, OSError):
+            return None
 
     def refine_query(self, raw_topic: str) -> str:
         """Refine a RESEARCH topic string prior to scraping. Falls back safely on error."""

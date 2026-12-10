@@ -1,0 +1,2014 @@
+{
+  "schema_version": "1.0.0",
+  "name": "STW Jokes",
+  "description": "A clean, family-friendly seed joke bank for the Santosh TechWorks joke-generation pipeline.",
+  "language_policy": [
+    "en",
+    "hinglish"
+  ],
+  "categories": [
+    "hinglish",
+    "logic",
+    "mathematics",
+    "mom_son",
+    "programming",
+    "python",
+    "school_exams",
+    "science",
+    "teacher_students",
+    "technology_ai"
+  ],
+  "joke_count": 124,
+  "defaults": {
+    "enabled": true,
+    "allow_model_fallback": true,
+    "prefer_local": true,
+    "avoid_recent_duplicates": true
+  },
+  "jokes": [
+    {
+      "id": "stw_001",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the programmer quit his job?",
+      "punchline": "Because he didn't get arrays.",
+      "text": "Why did the programmer quit his job? Because he didn't get arrays.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_002",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "A programmer's wife says, “Go to the store and buy a loaf of bread. If they have eggs, buy a dozen.” He returns with twelve loaves. Why?",
+      "punchline": "They had eggs. The instructions were perfectly clear; the requirements were not.",
+      "text": "A programmer's wife says, “Go to the store and buy a loaf of bread. If they have eggs, buy a dozen.” He returns with twelve loaves. Why? They had eggs. The instructions were perfectly clear; the requirements were not.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_003",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why do programmers prefer dark mode?",
+      "punchline": "Because light attracts bugs.",
+      "text": "Why do programmers prefer dark mode? Because light attracts bugs.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_004",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "I told my computer I needed a break.",
+      "punchline": "Now it keeps sending me KitKat ads.",
+      "text": "I told my computer I needed a break. Now it keeps sending me KitKat ads.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_005",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why was the developer always calm during arguments?",
+      "punchline": "He knew how to handle exceptions.",
+      "text": "Why was the developer always calm during arguments? He knew how to handle exceptions.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_006",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "My code works perfectly on my machine.",
+      "punchline": "Unfortunately, production is not my machine.",
+      "text": "My code works perfectly on my machine. Unfortunately, production is not my machine.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_007",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the function break up with the variable?",
+      "punchline": "It felt the relationship had no scope.",
+      "text": "Why did the function break up with the variable? It felt the relationship had no scope.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_008",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "A programmer went broke.",
+      "punchline": "He used up all his cache.",
+      "text": "A programmer went broke. He used up all his cache.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_009",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the computer go to therapy?",
+      "punchline": "It had too many unresolved issues.",
+      "text": "Why did the computer go to therapy? It had too many unresolved issues.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_010",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "The developer said the bug was impossible.",
+      "punchline": "The bug took that personally and reproduced.",
+      "text": "The developer said the bug was impossible. The bug took that personally and reproduced.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_011",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why was the computer cold?",
+      "punchline": "It left its Windows open.",
+      "text": "Why was the computer cold? It left its Windows open.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_012",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "I asked the programmer if he had a girlfriend.",
+      "punchline": "He said, “It's complicated. We're still in beta.”",
+      "text": "I asked the programmer if he had a girlfriend. He said, “It's complicated. We're still in beta.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_013",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why don't programmers like nature?",
+      "punchline": "Too many bugs and unpredictable environments.",
+      "text": "Why don't programmers like nature? Too many bugs and unpredictable environments.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_014",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "The project manager asked, “How long will this feature take?”",
+      "punchline": "The developer said, “Do you want the honest estimate or the optimistic one that gets me invited to the meeting?”",
+      "text": "The project manager asked, “How long will this feature take?” The developer said, “Do you want the honest estimate or the optimistic one that gets me invited to the meeting?”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_015",
+      "category": "programming",
+      "tags": [
+        "programming",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the database administrator leave the party?",
+      "punchline": "Someone asked him to join two tables, and he couldn't find the right key.",
+      "text": "Why did the database administrator leave the party? Someone asked him to join two tables, and he couldn't find the right key.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_016",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the Python developer wear glasses?",
+      "punchline": "Because he couldn't C.",
+      "text": "Why did the Python developer wear glasses? Because he couldn't C.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_017",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why was Python invited to every party?",
+      "punchline": "It knew how to handle lists.",
+      "text": "Why was Python invited to every party? It knew how to handle lists.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_018",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "Python said to Java, “You're so verbose.”",
+      "punchline": "Java replied, “At least I don't need indentation to know where I stand.”",
+      "text": "Python said to Java, “You're so verbose.” Java replied, “At least I don't need indentation to know where I stand.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_019",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the Python list go to the gym?",
+      "punchline": "It wanted to get append-strong.",
+      "text": "Why did the Python list go to the gym? It wanted to get append-strong.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_020",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "A Python variable walked into a bar.",
+      "punchline": "The bartender asked, “What are you?” It said, “I'm dynamically typed. I'll decide later.”",
+      "text": "A Python variable walked into a bar. The bartender asked, “What are you?” It said, “I'm dynamically typed. I'll decide later.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_021",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the Python developer bring a ladder?",
+      "punchline": "To reach the high-level language.",
+      "text": "Why did the Python developer bring a ladder? To reach the high-level language.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_022",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "What did the Python programmer say after fixing a bug?",
+      "punchline": "“Finally, my code is no longer acting sus-ceptible to errors.”",
+      "text": "What did the Python programmer say after fixing a bug? “Finally, my code is no longer acting sus-ceptible to errors.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_023",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "Why was the Python script so polite?",
+      "punchline": "It always said please()—even though nobody defined that function.",
+      "text": "Why was the Python script so polite? It always said please()—even though nobody defined that function.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_024",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the tuple refuse to change its mind?",
+      "punchline": "It was immutable. Even its opinions were fixed.",
+      "text": "Why did the tuple refuse to change its mind? It was immutable. Even its opinions were fixed.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_025",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "The Python developer tried to make a joke about recursion.",
+      "punchline": "But first, he had to explain the joke about recursion.",
+      "text": "The Python developer tried to make a joke about recursion. But first, he had to explain the joke about recursion.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_026",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the dictionary get promoted?",
+      "punchline": "It always knew where to look things up.",
+      "text": "Why did the dictionary get promoted? It always knew where to look things up.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_027",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why was the loop exhausted?",
+      "punchline": "It had been running since yesterday.",
+      "text": "Why was the loop exhausted? It had been running since yesterday.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_028",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "What does a Python programmer call a snake that writes code?",
+      "punchline": "A byte-constrictor.",
+      "text": "What does a Python programmer call a snake that writes code? A byte-constrictor.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_029",
+      "category": "python",
+      "tags": [
+        "python",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the class break up with the object?",
+      "punchline": "It felt used, but never properly instantiated.",
+      "text": "Why did the class break up with the object? It felt used, but never properly instantiated.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_030",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why was the equal sign so humble?",
+      "punchline": "It knew it wasn't less than or greater than anyone.",
+      "text": "Why was the equal sign so humble? It knew it wasn't less than or greater than anyone.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_031",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "Why was six afraid of seven?",
+      "punchline": "Because seven eight nine—and six heard the chewing.",
+      "text": "Why was six afraid of seven? Because seven eight nine—and six heard the chewing.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_032",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why should you never argue with a 90-degree angle?",
+      "punchline": "It's always right.",
+      "text": "Why should you never argue with a 90-degree angle? It's always right.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_033",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Parallel lines have so much in common.",
+      "punchline": "It's a shame they'll never meet.",
+      "text": "Parallel lines have so much in common. It's a shame they'll never meet.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_034",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the student do multiplication on the floor?",
+      "punchline": "The teacher told him not to use tables.",
+      "text": "Why did the student do multiplication on the floor? The teacher told him not to use tables.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_035",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "What did zero say to eight?",
+      "punchline": "“Nice belt!”",
+      "text": "What did zero say to eight? “Nice belt!”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_036",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why was the maths book unhappy?",
+      "punchline": "It had too many problems and nobody listened to its solutions.",
+      "text": "Why was the maths book unhappy? It had too many problems and nobody listened to its solutions.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_037",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the obtuse angle go to therapy?",
+      "punchline": "It was never right about anything.",
+      "text": "Why did the obtuse angle go to therapy? It was never right about anything.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_038",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the circle get detention?",
+      "punchline": "It kept going around in circles.",
+      "text": "Why did the circle get detention? It kept going around in circles.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_039",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "A mathematician's favourite place to shop?",
+      "punchline": "The local discount, because everything is reduced.",
+      "text": "A mathematician's favourite place to shop? The local discount, because everything is reduced.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_040",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the student stare at the graph for an hour?",
+      "punchline": "He was waiting for the plot to develop.",
+      "text": "Why did the student stare at the graph for an hour? He was waiting for the plot to develop.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_041",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "What is a mathematician's favourite dessert?",
+      "punchline": "Pi. Especially when it's irrationally delicious.",
+      "text": "What is a mathematician's favourite dessert? Pi. Especially when it's irrationally delicious.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_042",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the fraction feel nervous?",
+      "punchline": "It was afraid of being reduced.",
+      "text": "Why did the fraction feel nervous? It was afraid of being reduced.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_043",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the angle get invited to the wedding?",
+      "punchline": "It knew how to make a good point.",
+      "text": "Why did the angle get invited to the wedding? It knew how to make a good point.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_044",
+      "category": "mathematics",
+      "tags": [
+        "mathematics",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "My maths teacher said I was average.",
+      "punchline": "That was mean.",
+      "text": "My maths teacher said I was average. That was mean.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_045",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “Why are you late?” Student: “Because of the sign.” Teacher: “What sign?”",
+      "punchline": "Student: “The one that said, ‘School Ahead—Go Slow!’”",
+      "text": "Teacher: “Why are you late?” Student: “Because of the sign.” Teacher: “What sign?” Student: “The one that said, ‘School Ahead—Go Slow!’”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_046",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “Name two pronouns.” Student: “Who, me?”",
+      "punchline": "Teacher: “Correct. Now name two verbs.” Student: “Is, was.”",
+      "text": "Teacher: “Name two pronouns.” Student: “Who, me?” Teacher: “Correct. Now name two verbs.” Student: “Is, was.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_047",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “If you have 10 chocolates and I ask for 2, how many do you have left?” Student: “10.” Teacher: “You don't know subtraction?”",
+      "punchline": "Student: “I know you, sir.”",
+      "text": "Teacher: “If you have 10 chocolates and I ask for 2, how many do you have left?” Student: “10.” Teacher: “You don't know subtraction?” Student: “I know you, sir.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_048",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “Why didn't you do your homework?” Student: “I was helping my father.” Teacher: “With what?”",
+      "punchline": "Student: “Finding the TV remote. We searched for three hours.”",
+      "text": "Teacher: “Why didn't you do your homework?” Student: “I was helping my father.” Teacher: “With what?” Student: “Finding the TV remote. We searched for three hours.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_049",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “What is the future tense of ‘I am going’?” Student: “You are going, sir.”",
+      "punchline": "",
+      "text": "Teacher: “What is the future tense of ‘I am going’?” Student: “You are going, sir.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_050",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “Give me a sentence using the word ‘definitely’.” Student: “I definitely don't want another test.”",
+      "punchline": "Teacher: “That's not a proper sentence.” Student: “I definitely don't want another test, please.”",
+      "text": "Teacher: “Give me a sentence using the word ‘definitely’.” Student: “I definitely don't want another test.” Teacher: “That's not a proper sentence.” Student: “I definitely don't want another test, please.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_051",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “Where was the Declaration of Independence signed?” Student: “At the bottom.”",
+      "punchline": "",
+      "text": "Teacher: “Where was the Declaration of Independence signed?” Student: “At the bottom.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_052",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “What is the chemical formula for water?” Student: “H-I-J-K-L-M-N-O.” Teacher: “What?”",
+      "punchline": "Student: “You said H to O!”",
+      "text": "Teacher: “What is the chemical formula for water?” Student: “H-I-J-K-L-M-N-O.” Teacher: “What?” Student: “You said H to O!”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_053",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “Why is your essay on ‘ laziness’ only one line?” Student: “I wanted to demonstrate the topic.”",
+      "punchline": "",
+      "text": "Teacher: “Why is your essay on ‘ laziness’ only one line?” Student: “I wanted to demonstrate the topic.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_054",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “You copied your friend's test. Even the wrong answers are identical!” Student: “We studied together, sir.”",
+      "punchline": "Teacher: “But question 8 says ‘I don't know.’ Your friend wrote ‘Neither do I.’”",
+      "text": "Teacher: “You copied your friend's test. Even the wrong answers are identical!” Student: “We studied together, sir.” Teacher: “But question 8 says ‘I don't know.’ Your friend wrote ‘Neither do I.’”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_055",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “What is the largest room in the world?” Student: “Room for improvement.”",
+      "punchline": "",
+      "text": "Teacher: “What is the largest room in the world?” Student: “Room for improvement.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_056",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “If I say ‘I am beautiful,’ which tense is it?” Student: “Past tense, ma'am.”",
+      "punchline": "",
+      "text": "Teacher: “If I say ‘I am beautiful,’ which tense is it?” Student: “Past tense, ma'am.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_057",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “Why are you talking during my lesson?” Student: “I'm not, sir. I'm discussing the lesson with my friend.”",
+      "punchline": "",
+      "text": "Teacher: “Why are you talking during my lesson?” Student: “I'm not, sir. I'm discussing the lesson with my friend.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_058",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “What do you call a person who keeps talking when nobody listens?” Student: “A teacher?”",
+      "punchline": "Teacher: “Go to the principal's office.”",
+      "text": "Teacher: “What do you call a person who keeps talking when nobody listens?” Student: “A teacher?” Teacher: “Go to the principal's office.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_059",
+      "category": "teacher_students",
+      "tags": [
+        "teacher_students",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “What is an example of wasted energy?” Student: “Explaining the same thing to me twice.”",
+      "punchline": "",
+      "text": "Teacher: “What is an example of wasted energy?” Student: “Explaining the same thing to me twice.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_060",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why can't you trust an atom?",
+      "punchline": "Because they make up everything.",
+      "text": "Why can't you trust an atom? Because they make up everything.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_061",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the physicist go to the beach?",
+      "punchline": "To test the waters and see how the waves behaved.",
+      "text": "Why did the physicist go to the beach? To test the waters and see how the waves behaved.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_062",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "What did one ion say to the other?",
+      "punchline": "“I've got my ion you.”",
+      "text": "What did one ion say to the other? “I've got my ion you.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_063",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the biology book look so confident?",
+      "punchline": "It had all the answers in its genes.",
+      "text": "Why did the biology book look so confident? It had all the answers in its genes.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_064",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why are chemists excellent at solving problems?",
+      "punchline": "They have all the solutions.",
+      "text": "Why are chemists excellent at solving problems? They have all the solutions.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_065",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "What did the proton say to the electron?",
+      "punchline": "“Stay positive; don't let negativity pull you down.”",
+      "text": "What did the proton say to the electron? “Stay positive; don't let negativity pull you down.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_066",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the sun go to school?",
+      "punchline": "To get a little brighter.",
+      "text": "Why did the sun go to school? To get a little brighter.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_067",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why was the moon so hungry?",
+      "punchline": "It had a full moon-sized appetite.",
+      "text": "Why was the moon so hungry? It had a full moon-sized appetite.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_068",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "A neutron walks into a café and asks, “How much for a coffee?”",
+      "punchline": "The waiter says, “For you, no charge.”",
+      "text": "A neutron walks into a café and asks, “How much for a coffee?” The waiter says, “For you, no charge.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_069",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the skeleton avoid the science lab?",
+      "punchline": "He didn't have the stomach for experiments.",
+      "text": "Why did the skeleton avoid the science lab? He didn't have the stomach for experiments.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_070",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the plant get a promotion?",
+      "punchline": "It was outstanding in its field.",
+      "text": "Why did the plant get a promotion? It was outstanding in its field.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_071",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "What did the DNA say to the other DNA?",
+      "punchline": "“Do these genes make me look twisted?”",
+      "text": "What did the DNA say to the other DNA? “Do these genes make me look twisted?”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_072",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why was the electricity student shocked?",
+      "punchline": "The exam had too much current content.",
+      "text": "Why was the electricity student shocked? The exam had too much current content.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_073",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the magnet break up with the metal?",
+      "punchline": "It felt the attraction was no longer mutual.",
+      "text": "Why did the magnet break up with the metal? It felt the attraction was no longer mutual.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_074",
+      "category": "science",
+      "tags": [
+        "science",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the scientist install a knocker on the lab door?",
+      "punchline": "Because he wanted to win the No-bell Prize.",
+      "text": "Why did the scientist install a knocker on the lab door? Because he wanted to win the No-bell Prize.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_075",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “Why is your report card wet?” Son: “You said you wanted to see my marks improve. I washed it.”",
+      "punchline": "",
+      "text": "Mom: “Why is your report card wet?” Son: “You said you wanted to see my marks improve. I washed it.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_076",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “Have you cleaned your room?” Son: “Yes.” Mom: “Then why can't I see the floor?”",
+      "punchline": "Son: “Because I cleaned it under everything.”",
+      "text": "Mom: “Have you cleaned your room?” Son: “Yes.” Mom: “Then why can't I see the floor?” Son: “Because I cleaned it under everything.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_077",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “Stop using your phone and study!” Son: “I'm using it for educational purposes.” Mom: “Which subject?”",
+      "punchline": "Son: “Battery percentage. It's dropping faster than my marks.”",
+      "text": "Mom: “Stop using your phone and study!” Son: “I'm using it for educational purposes.” Mom: “Which subject?” Son: “Battery percentage. It's dropping faster than my marks.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_078",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “Did you finish your homework?” Son: “Almost.” Mom: “What does almost mean?”",
+      "punchline": "Son: “I opened the notebook. The rest is between me and destiny.”",
+      "text": "Mom: “Did you finish your homework?” Son: “Almost.” Mom: “What does almost mean?” Son: “I opened the notebook. The rest is between me and destiny.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_079",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “Why did you get zero in maths?” Son: “The teacher said to find X. I didn't want to invade its privacy.”",
+      "punchline": "",
+      "text": "Mom: “Why did you get zero in maths?” Son: “The teacher said to find X. I didn't want to invade its privacy.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_080",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “You spend too much time sleeping.” Son: “I'm preparing for my future.” Mom: “How?”",
+      "punchline": "Son: “Dreaming big.”",
+      "text": "Mom: “You spend too much time sleeping.” Son: “I'm preparing for my future.” Mom: “How?” Son: “Dreaming big.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_081",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “Your room looks like a disaster.” Son: “It's not a mess. It's a 3D search engine.”",
+      "punchline": "",
+      "text": "Mom: “Your room looks like a disaster.” Son: “It's not a mess. It's a 3D search engine.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_082",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “Who ate the last piece of cake?” Son: “I don't know.” Mom: “There is chocolate on your face.”",
+      "punchline": "Son: “That's circumstantial frosting.”",
+      "text": "Mom: “Who ate the last piece of cake?” Son: “I don't know.” Mom: “There is chocolate on your face.” Son: “That's circumstantial frosting.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_083",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “Why are you staring at the fridge?” Son: “I'm waiting for the food to load.”",
+      "punchline": "",
+      "text": "Mom: “Why are you staring at the fridge?” Son: “I'm waiting for the food to load.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_084",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “You said you'd study for two hours!” Son: “I did. I studied the clock for two hours.”",
+      "punchline": "",
+      "text": "Mom: “You said you'd study for two hours!” Son: “I did. I studied the clock for two hours.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_085",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “When I was your age, I walked five kilometres to school.” Son: “Wow. Did you have to walk back when the Wi-Fi disconnected?”",
+      "punchline": "",
+      "text": "Mom: “When I was your age, I walked five kilometres to school.” Son: “Wow. Did you have to walk back when the Wi-Fi disconnected?”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_086",
+      "category": "mom_son",
+      "tags": [
+        "mom_son",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mom: “Don't just sit there doing nothing!” Son: “I'm not doing nothing. I'm conserving energy.”",
+      "punchline": "",
+      "text": "Mom: “Don't just sit there doing nothing!” Son: “I'm not doing nothing. I'm conserving energy.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_087",
+      "category": "school_exams",
+      "tags": [
+        "school_exams",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the student eat his exam paper?",
+      "punchline": "Because the teacher said the test was a piece of cake.",
+      "text": "Why did the student eat his exam paper? Because the teacher said the test was a piece of cake.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_088",
+      "category": "school_exams",
+      "tags": [
+        "school_exams",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "What is the best way to prepare for an exam?",
+      "punchline": "Make a timetable, ignore it, panic, and discover three chapters you have never met before.",
+      "text": "What is the best way to prepare for an exam? Make a timetable, ignore it, panic, and discover three chapters you have never met before.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_089",
+      "category": "school_exams",
+      "tags": [
+        "school_exams",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the pencil fail the exam?",
+      "punchline": "It had no point.",
+      "text": "Why did the pencil fail the exam? It had no point.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_090",
+      "category": "school_exams",
+      "tags": [
+        "school_exams",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "My exam paper asked me to explain gravity.",
+      "punchline": "I wrote, “It's the reason my marks keep falling.”",
+      "text": "My exam paper asked me to explain gravity. I wrote, “It's the reason my marks keep falling.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_091",
+      "category": "school_exams",
+      "tags": [
+        "school_exams",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "What did the student say after getting 2 out of 100?",
+      "punchline": "“At least I didn't get zero. I'm already twice as successful as zero.”",
+      "text": "What did the student say after getting 2 out of 100? “At least I didn't get zero. I'm already twice as successful as zero.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_092",
+      "category": "school_exams",
+      "tags": [
+        "school_exams",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why do students love multiple-choice questions?",
+      "punchline": "Because even when they don't know the answer, they can still have a relationship with A, B, C, and D.",
+      "text": "Why do students love multiple-choice questions? Because even when they don't know the answer, they can still have a relationship with A, B, C, and D.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_093",
+      "category": "school_exams",
+      "tags": [
+        "school_exams",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "The invigilator said, “Keep your eyes on your own paper.”",
+      "punchline": "I said, “I am, sir. It's the paper that's looking back at me.”",
+      "text": "The invigilator said, “Keep your eyes on your own paper.” I said, “I am, sir. It's the paper that's looking back at me.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_094",
+      "category": "school_exams",
+      "tags": [
+        "school_exams",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the student bring a ladder to the exam hall?",
+      "punchline": "He heard the questions were from a higher level.",
+      "text": "Why did the student bring a ladder to the exam hall? He heard the questions were from a higher level.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_095",
+      "category": "school_exams",
+      "tags": [
+        "school_exams",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Student: “Sir, can I be punished for something I didn't do?” Teacher: “Of course not.”",
+      "punchline": "Student: “Great. I didn't do my homework.”",
+      "text": "Student: “Sir, can I be punished for something I didn't do?” Teacher: “Of course not.” Student: “Great. I didn't do my homework.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_096",
+      "category": "school_exams",
+      "tags": [
+        "school_exams",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "What is the difference between a school bell and an alarm clock?",
+      "punchline": "The school bell tells you the lesson is over; the alarm clock tells you your freedom is over.",
+      "text": "What is the difference between a school bell and an alarm clock? The school bell tells you the lesson is over; the alarm clock tells you your freedom is over.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_097",
+      "category": "logic",
+      "tags": [
+        "logic",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "I told my friend I was reading a book about anti-gravity.",
+      "punchline": "He said it was impossible to put down.",
+      "text": "I told my friend I was reading a book about anti-gravity. He said it was impossible to put down.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_098",
+      "category": "logic",
+      "tags": [
+        "logic",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the bicycle fall over?",
+      "punchline": "Because it was two-tired.",
+      "text": "Why did the bicycle fall over? Because it was two-tired.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_099",
+      "category": "logic",
+      "tags": [
+        "logic",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "I used to hate facial hair.",
+      "punchline": "But then it grew on me.",
+      "text": "I used to hate facial hair. But then it grew on me.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_100",
+      "category": "logic",
+      "tags": [
+        "logic",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why don't eggs tell jokes?",
+      "punchline": "They might crack up.",
+      "text": "Why don't eggs tell jokes? They might crack up.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_101",
+      "category": "logic",
+      "tags": [
+        "logic",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "I asked the librarian if the library had books on paranoia.",
+      "punchline": "She whispered, “They're right behind you.”",
+      "text": "I asked the librarian if the library had books on paranoia. She whispered, “They're right behind you.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_102",
+      "category": "logic",
+      "tags": [
+        "logic",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the scarecrow win an award?",
+      "punchline": "Because he was outstanding in his field.",
+      "text": "Why did the scarecrow win an award? Because he was outstanding in his field.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_103",
+      "category": "logic",
+      "tags": [
+        "logic",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "I told my suitcase there would be no holiday this year.",
+      "punchline": "Now I'm dealing with emotional baggage.",
+      "text": "I told my suitcase there would be no holiday this year. Now I'm dealing with emotional baggage.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_104",
+      "category": "logic",
+      "tags": [
+        "logic",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the coffee file a police report?",
+      "punchline": "It got mugged.",
+      "text": "Why did the coffee file a police report? It got mugged.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_105",
+      "category": "logic",
+      "tags": [
+        "logic",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "I tried to organise a hide-and-seek tournament.",
+      "punchline": "But good players are really hard to find.",
+      "text": "I tried to organise a hide-and-seek tournament. But good players are really hard to find.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_106",
+      "category": "logic",
+      "tags": [
+        "logic",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the calendar look nervous?",
+      "punchline": "Its days were numbered.",
+      "text": "Why did the calendar look nervous? Its days were numbered.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_107",
+      "category": "technology_ai",
+      "tags": [
+        "technology_ai",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "I asked an AI to tell me a joke about procrastination.",
+      "punchline": "It said, “Sure. I'll get back to you later.”",
+      "text": "I asked an AI to tell me a joke about procrastination. It said, “Sure. I'll get back to you later.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_108",
+      "category": "technology_ai",
+      "tags": [
+        "technology_ai",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "setup_punchline",
+      "setup": "My AI assistant said it had a deep understanding of human emotions.",
+      "punchline": "Then I told it I was sad, and it replied, “Have you tried turning yourself off and on again?”",
+      "text": "My AI assistant said it had a deep understanding of human emotions. Then I told it I was sad, and it replied, “Have you tried turning yourself off and on again?”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_109",
+      "category": "technology_ai",
+      "tags": [
+        "technology_ai",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the robot go on holiday?",
+      "punchline": "It needed to recharge its batteries and reboot its personality.",
+      "text": "Why did the robot go on holiday? It needed to recharge its batteries and reboot its personality.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_110",
+      "category": "technology_ai",
+      "tags": [
+        "technology_ai",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "I asked the chatbot to make me a sandwich.",
+      "punchline": "It explained the history, ingredients, and cultural significance of bread. Still no sandwich.",
+      "text": "I asked the chatbot to make me a sandwich. It explained the history, ingredients, and cultural significance of bread. Still no sandwich.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_111",
+      "category": "technology_ai",
+      "tags": [
+        "technology_ai",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the Wi-Fi break up with the router?",
+      "punchline": "There was no connection.",
+      "text": "Why did the Wi-Fi break up with the router? There was no connection.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_112",
+      "category": "technology_ai",
+      "tags": [
+        "technology_ai",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "My phone battery and I have the same life goal.",
+      "punchline": "To make it through the day without dying at 2%.",
+      "text": "My phone battery and I have the same life goal. To make it through the day without dying at 2%.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_113",
+      "category": "technology_ai",
+      "tags": [
+        "technology_ai",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "Why did the spreadsheet get promoted?",
+      "punchline": "It knew how to excel.",
+      "text": "Why did the spreadsheet get promoted? It knew how to excel.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_114",
+      "category": "technology_ai",
+      "tags": [
+        "technology_ai",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "en",
+      "format": "setup_punchline",
+      "setup": "The printer said it was stressed.",
+      "punchline": "I told it to take a paper break.",
+      "text": "The printer said it was stressed. I told it to take a paper break.",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_115",
+      "category": "hinglish",
+      "tags": [
+        "hinglish",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “Beta, homework kahan hai?” Student: “Sir, ghar par.” Teacher: “Toh laaye kyun nahi?”",
+      "punchline": "Student: “Sir, aapne homework bola tha, home-work. School-work thodi!”",
+      "text": "Teacher: “Beta, homework kahan hai?” Student: “Sir, ghar par.” Teacher: “Toh laaye kyun nahi?” Student: “Sir, aapne homework bola tha, home-work. School-work thodi!”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_116",
+      "category": "hinglish",
+      "tags": [
+        "hinglish",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mummy: “Phone chhod aur padhai kar!” Beta: “Mummy, phone mein hi toh padh raha hoon.”",
+      "punchline": "Mummy: “Achha? Kya padh raha hai?” Beta: “Battery ka percentage. 2% bacha hai, ab life serious leni padegi.”",
+      "text": "Mummy: “Phone chhod aur padhai kar!” Beta: “Mummy, phone mein hi toh padh raha hoon.” Mummy: “Achha? Kya padh raha hai?” Beta: “Battery ka percentage. 2% bacha hai, ab life serious leni padegi.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_117",
+      "category": "hinglish",
+      "tags": [
+        "hinglish",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “Tum class mein so kyun rahe ho?” Student: “Sir, aapki teaching itni peaceful hai ki meditation apne aap ho jaata hai.”",
+      "punchline": "",
+      "text": "Teacher: “Tum class mein so kyun rahe ho?” Student: “Sir, aapki teaching itni peaceful hai ki meditation apne aap ho jaata hai.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_118",
+      "category": "hinglish",
+      "tags": [
+        "hinglish",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Papa: “Result kaisa aaya?” Beta: “Papa, school ne mujhe surprise diya.” Papa: “Kitne marks?”",
+      "punchline": "Beta: “Itne kam ki mujhe khud bhi yakeen nahi hua.”",
+      "text": "Papa: “Result kaisa aaya?” Beta: “Papa, school ne mujhe surprise diya.” Papa: “Kitne marks?” Beta: “Itne kam ki mujhe khud bhi yakeen nahi hua.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_119",
+      "category": "hinglish",
+      "tags": [
+        "hinglish",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “Agar tumhare paas 5 aam hain aur main 2 le loon, toh kya bachega?” Student: “Sir, dosti khatam.”",
+      "punchline": "",
+      "text": "Teacher: “Agar tumhare paas 5 aam hain aur main 2 le loon, toh kya bachega?” Student: “Sir, dosti khatam.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_120",
+      "category": "hinglish",
+      "tags": [
+        "hinglish",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mummy: “Room saaf karo!” Beta: “Mummy, ye mess nahi hai. Ye mera creativity ka ecosystem hai.”",
+      "punchline": "",
+      "text": "Mummy: “Room saaf karo!” Beta: “Mummy, ye mess nahi hai. Ye mera creativity ka ecosystem hai.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_121",
+      "category": "hinglish",
+      "tags": [
+        "hinglish",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Student: “Sir, exam mein kuch samajh nahi aaya.” Teacher: “Toh blank kyun chhoda?”",
+      "punchline": "Student: “Sir, galat likhkar aapko confuse karne se achha tha, main khud hi confused rahoon.”",
+      "text": "Student: “Sir, exam mein kuch samajh nahi aaya.” Teacher: “Toh blank kyun chhoda?” Student: “Sir, galat likhkar aapko confuse karne se achha tha, main khud hi confused rahoon.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_122",
+      "category": "hinglish",
+      "tags": [
+        "hinglish",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Teacher: “Tumhara future bright hai.” Student: “Thank you, sir!” Teacher: “Haan, kyunki present mein tum kuch kar hi nahi rahe.”",
+      "punchline": "",
+      "text": "Teacher: “Tumhara future bright hai.” Student: “Thank you, sir!” Teacher: “Haan, kyunki present mein tum kuch kar hi nahi rahe.”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_123",
+      "category": "hinglish",
+      "tags": [
+        "hinglish",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Mummy: “Itni der se kya kar rahe ho?” Beta: “Kuch nahi.” Mummy: “Wahi toh problem hai!”",
+      "punchline": "",
+      "text": "Mummy: “Itni der se kya kar rahe ho?” Beta: “Kuch nahi.” Mummy: “Wahi toh problem hai!”",
+      "rating": null,
+      "source": "local_seed"
+    },
+    {
+      "id": "stw_124",
+      "category": "hinglish",
+      "tags": [
+        "hinglish",
+        "clean",
+        "family_friendly"
+      ],
+      "language": "hinglish",
+      "format": "dialogue",
+      "setup": "Maths teacher: “X ki value nikalo.” Student: “Sir, X ko uski privacy de dijiye. Har jagah usi ko kyun dhoondhte rehte hain?”",
+      "punchline": "",
+      "text": "Maths teacher: “X ki value nikalo.” Student: “Sir, X ko uski privacy de dijiye. Har jagah usi ko kyun dhoondhte rehte hain?”",
+      "rating": null,
+      "source": "local_seed"
+    }
+  ]
+}

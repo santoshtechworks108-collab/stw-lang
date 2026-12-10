@@ -9,15 +9,16 @@ Welcome to the definitive reference manual and ready-to-use template suite for *
 ## 1. Project Overview & Architecture
 
 ### 1.1 What STW Project Does
-STW Lang simplifies desktop automation, file and directory management, Web scraping, educational research reporting, PDF creation, developer environment orchestration (Python, Git, Flutter), and GUI desktop app building into readable, high-level commands and scripts.
+STW Lang simplifies desktop automation, file and directory management, web scraping, educational research reporting, PDF creation, developer environment orchestration (Python, Git, Flutter), tweakable classroom/developer humor (`stwJokes`), and GUI desktop app building into readable, high-level commands and scripts.
 
 Key capabilities include:
-- **Declarative Scripting (.stw):** English-like commands for file manipulation, system queries, process launches, data structures, and program flow.
+- **Declarative & Imperative Scripting (.stw):** English-like commands (`Alotment:`, `MANIPULATE DATA:`, `IF`, `REPEAT`, `FOR EACH`, `WHILE`, `FUNCTION`) for file manipulation, system queries, process launches, data structures, and program flow.
 - **Desktop Application Engine:** Multi-platform windowing engine (PySide6 / Qt backend) supporting custom layouts (Grid, Vertical, Horizontal), themes (e.g. `FUTURISTIC --LIVE(CELESTIAL)`), responsive component placement, and event handlers.
-- **Selective Module Architecture:** On-demand modular runtime extensions loaded via `USE <ModuleName>` (e.g., `stwOperations`, `stwWebOperations`, `stwPDFOperations`, `stwStudySpace`).
-- **Web Scraping & LLM Research Refinement:** Autonomous web search, article extraction, multi-stage LLM query expansion, and sequential chunk-by-chunk content polishing.
+- **Selective Module Architecture:** On-demand modular runtime extensions loaded via `USE <ModuleName>` (`stwOperations`, `stwWebOperations`, `stwPDFOperations`, `stwStudySpace`, `stwJokes`).
+- **Web Scraping & Sobha AI LLM Research Refinement:** Autonomous web search, article extraction, multi-stage LLM query expansion, and sequential chunk-by-chunk content polishing (`LLM ON` / `LLM OFF` / `LLM STATUS`).
+- **Local-First Joke Bank (`stwJokes`):** 124-joke local JSON seed bank (`stwjokes.json`) supporting tweakable category and language flags (`--hindi-lang`, `--Teacher&Students`, `--mom-son`, `--python`, `--mathematics`, `--science`, `--ai`) with automatic Sobha AI fallback.
 - **PDF & Visual Report Engine:** Automated PDF document generation powered by ReportLab with branded theme presets (`hero`, `professional`, `vibrant`) and visual asset embedding.
-- **Developer Workflow Automation:** Standardized, non-destructive CLI control for Python environments (`PY`), Git repositories (`GIT`), and Flutter projects (`FLUTTER`).
+- **Developer Workflow Automation:** Standardized, non-destructive CLI and REPL control for Python environments (`PY`), `pip`, Git repositories (`GIT`), and Flutter projects (`FLUTTER`).
 - **STW Doctor:** Diagnostic tool for validating environment PATH, dependencies, virtual environments, and automated environment fixes.
 - **Deterministic Natural Language Intent Adapter:** Offline request translator that safely maps plain English requests into validated STW commands.
 
@@ -46,9 +47,10 @@ Key capabilities include:
                               v                               v
                     +--------------------+          +-------------------+
                     | File, System, Web, |          | stwOperations     |
-                    | Developer, Project |          | stwWebOperations  |
-                    | & UI Commands      |          | stwPDFOperations  |
+                    | Fun, Developer,    |          | stwWebOperations  |
+                    | Project & UI Cmds  |          | stwPDFOperations  |
                     +--------------------+          | stwStudySpace     |
+                                                    | stwJokes          |
                                                     +---------+---------+
                                                               |
                                                               v
@@ -61,15 +63,16 @@ Key capabilities include:
 
 - `stw_lang/cli.py`: Entry point for CLI execution (`stw`), script execution, `-c` command evaluation, syntax validation (`check`), and REPL launch.
 - `stw_lang/lexer.py`, `parser.py`, `ast_nodes.py`: Tokenizes, parses AST nodes, and validates syntax for `.stw` scripts and interactive commands.
-- `stw_lang/interpreter.py`: Evaluates AST nodes, manages variables and scopes in `Environment`, handles control flows (`IF`, `REPEAT`, `FOR`, `WHILE`, `DEF`), and invokes registered commands or modules.
-- `stw_lang/registry.py` & `commands/`: Central command registry mapping string patterns to handlers across file, system, web, application, project, UI, and workflow modules.
+- `stw_lang/interpreter.py`: Evaluates AST nodes, manages variables and scopes in `Environment`, handles control flows (`IF`, `REPEAT`, `FOR`, `WHILE`, `FUNCTION`), and invokes registered commands or modules.
+- `stw_lang/registry.py` & `commands/`: Central command registry mapping string patterns to handlers across file, system, web, fun, application, project, UI, and workflow modules.
 - `stw_lang/modules/manager.py`: Implements selective on-demand module loading via `USE <ModuleName>`.
   - `stwOperations`: File and filesystem management API.
   - `stwWebOperations`: Web search, research scraping, and report management.
   - `stwPDFOperations`: PDF document compilation and theme manager.
   - `stwStudySpace`: Educational study notes, mind maps, formula handbooks, quizzes, and exam question bank generator.
+  - `stwJokes`: Local-first seed bank (`stw_lang/assets/stwjokes.json`) with tweakable flags and Sobha AI fallback.
 - `stw_lang/scraper.py`: Multi-source web search (DuckDuckGo, Wikipedia), HTML parsing, text extraction, sentence clipping, and noise filtering.
-- `stw_lang/llm_refiner.py`: Pre-scrape search query optimization and post-scrape sequential markdown section polishing.
+- `stw_lang/llm_refiner.py`: Pre-scrape search query optimization, post-scrape sequential markdown section polishing, and Sobha AI text generation (`generate_text`).
 - `stw_lang/reporter.py`: ReportLab PDF compiler with layout tables, headers, footers, cover pages, and themes (`hero`, `professional`, `vibrant`).
 - `stw_lang/application.py` & `backends/pyside6.py`: GUI application parser and Qt window launcher.
 - `stw_lang/doctor/`: Diagnostics engine (`diagnostics.py`) and automatic repair runner (`fixer.py`).
@@ -90,7 +93,7 @@ The primary command line entry point is `stw`.
 | `stw check <script.stw>` | Validates syntax of `.stw` script without executing code. | Path to `.stw` script file. | `Syntax OK: '<script>' validated successfully with zero errors.` or syntax error details. |
 | `stw -c "<command>"` or `stw --command "<command>"` | Executes a single STW command inline. | Quoted STW command string. | Result output of the command. |
 | `stw --debug` | Enables verbose Python exception tracebacks on unexpected errors. | None (flag). | Standard output plus tracebacks if an error occurs. |
-| `stw --version` | Displays installed STW version. | None (flag). | `stw 2.0.0` |
+| `stw --version` | Displays installed STW version. | None (flag). | `stw 2.0.3` |
 
 ---
 
@@ -117,7 +120,7 @@ The primary command line entry point is `stw`.
   - **Purpose:** Displays file and directory listing.
   - **Expected Output:** `Contents of <dir>:\n  item1\n  item2`
 - **`FIND FILE <pattern> [IN <directory>]`**
-  - **Purpose:** Search for files matching glob/text pattern.
+  - **Purpose:** Searches for files matching glob/text pattern.
   - **Expected Output:** `Found X matches:\n  <file1>`
 - **`COPY FILE <source> TO <destination>`**
   - **Purpose:** Copies file or directory to target location.
@@ -141,10 +144,13 @@ The primary command line entry point is `stw`.
   - **Purpose:** Restores item from STW Trash back to original location.
   - **Expected Output:** `Restored <item_id> -> <path>`
 
-#### System & Module Commands
+#### System, LLM & Module Commands
 - **`USE <ModuleName>`**
-  - **Purpose:** Loads STW module into current execution scope. Modules: `stwOperations`, `stwWebOperations`, `stwPDFOperations`, `stwStudySpace`.
+  - **Purpose:** Loads STW module into current execution scope. Modules: `stwOperations`, `stwWebOperations`, `stwPDFOperations`, `stwStudySpace`, `stwJokes`.
   - **Expected Output:** `Loaded module <ModuleName> successfully.`
+- **`LLM ON` / `LLM OFF` / `LLM STATUS`**
+  - **Purpose:** Enables, disables, or inspects the Sobha AI LLM refinement pipeline (`STW_LLM_ENABLED`, active endpoint, and model name).
+  - **Expected Output:** `LLM refinement is ON (model: qwen2.5:7b, endpoint: http://127.0.0.1:11434/v1).`
 - **`HELP [<topic>]`**
   - **Purpose:** Shows global help or specific command syntax.
   - **Expected Output:** Command documentation summary.
@@ -170,6 +176,15 @@ The primary command line entry point is `stw`.
 - **`OPEN URL <url>`**
   - **Purpose:** Launches web link in system default web browser.
 
+#### Fun & Classroom Humor Commands (`stwJokes`)
+- **`TELL me Jokes [--<flag> ...]`** / **`JOKE [<topic>] [--<flag> ...]`**
+  - **Purpose:** Serves a clean, family-friendly joke from the local 124-joke seed bank (`stwjokes.json`) with optional Sobha AI fallback.
+  - **Supported Modifiers:**
+    - Language: `--hindi-lang`, `--hinglish`, `--english`
+    - Categories: `--Teacher&Students`, `--mom-son`, `--programming`, `--python`, `--mathematics`, `--science`, `--school-exams`, `--logic`, `--ai`
+    - Source Overrides: `--local` (force local JSON bank), `--ai` (generate fresh joke via Sobha AI)
+  - **Example:** `TELL me Jokes --hindi-lang --Teacher&Students`
+
 #### Application & Doctor Commands
 - **`OPEN APP <app_name>`**
   - **Purpose:** Launches an application executable by name (e.g., `notepad`, `calc`).
@@ -189,14 +204,14 @@ The primary command line entry point is `stw`.
   - **Purpose:** Opens YouTube video search results in browser.
 
 #### Developer Workflow Commands
-- **Python Workflow (`PY`):**
+- **Python & Pip Workflow (`PY` / `pip`):**
   - `PY VERSION`: Lists all detected Python executables on PATH.
   - `PY CHECK`: Inspects python availability and highlights selected interpreter.
   - `PY SELECT "<path>"`: Sets active Python binary for subsequent STW commands.
   - `PY RUN "<script.py>" [args...]`: Executes python script non-destructively.
-  - `PY INSTALL "<package>"`: Installs pip package after interactive confirmation.
-  - `PY LIST PACKAGES`: Lists installed pip packages in active Python environment.
-  - `PY SHOW PACKAGE "<pkg>"`: Shows detailed pip package info.
+  - `PY INSTALL "<package>"` or `pip install <package>`: Installs pip package in active Python environment.
+  - `PY LIST PACKAGES` or `pip list`: Lists installed pip packages in active Python environment.
+  - `PY SHOW PACKAGE "<pkg>"` or `pip show <package>`: Shows detailed pip package info.
   - `PY VENV CREATE "<path>"`: Creates Python virtual environment.
   - `PY VENV ACTIVATE "<path>"`: Activates virtual environment in STW scope.
   - `PY VENV INFO`: Shows current active virtual environment.
@@ -217,7 +232,7 @@ The primary command line entry point is `stw`.
   - `FLUTTER CREATE "<project_name>"`: Creates new Flutter app.
   - `FLUTTER RUN`: Runs Flutter app on target device.
   - `FLUTTER BUILD APK`: Compiles release Android APK.
-  - `FLUTTER CLEAN`: Prompts confirmation and removes build build/ cache.
+  - `FLUTTER CLEAN`: Prompts confirmation and removes build/ cache.
   - `FLUTTER PUB GET`: Prompts confirmation and fetches pub dependencies.
 
 #### Deterministic Intent & Project Commands
@@ -248,37 +263,22 @@ Save this file as `research_workflow.stw` and run with: `stw research_workflow.s
 USE stwWebOperations
 USE stwPDFOperations
 USE stwOperations
-USE "Location\file" # It can be used to import any file for manupulation
 
-Alotment: # Allotment can be used to assign value to any built-in holders. Like "Topic" for search keywords and "Output_directory" for output path.
+# 2. Assign topic and destination directory
+Alotment:
 Topic = "Quantum Computing Principles and Applications"
 Output_Directory = "outputs/quantum_research"
+SAVE
 
-SHOW "stw finds that user id querying for: " + Topic + "and wants the output in: " + Output_Directory
-SHOW "stw couldn't find the directory. " + Output_Directory
+SHOW "Querying for: " + Topic + " -> Output: " + Output_Directory
 
 # 3. Create target directory
 CRT FOLDER "[Output_Directory]"
-SHOW "Got it, command recieved to create directory: " + Output_Directory 
-SHOW "stw created " + Output_Directory + "succesfully"
+SHOW "Created directory: " + Output_Directory
 
+# 4. Enable Sobha AI LLM refinement & execute research pipeline
 LLM ON
-
-# 4. Execute deep research, content refinement, and PDF generation
-Show "Sobha is refining the keywords of " + Topic + "for serving better results" 
-SHOW "Proccessed the Query to stwPipelines"
-
 RESEARCH Topic TO Output_Directory
-PRINT "Starting automated research on: " + Topic]
-SHOW " Crawling sites for data extractions "
-Show " Running the scrapper "
-Show " Cooking Delicious Beautiful soup "
-Show  " Reporter is adding your ingredients "
-Show "Serving Preview Soup"
-Show Topic+".md" "is generated"
-
-Show "Breaking the " Topic".md" into chunks to feed Sobha for further checks, refinement, formatting and final touch."
-SHOW "Sobha is Working..."
 
 # 5. Verify and open generated PDF report
 PRINT "Research workflow completed successfully."
@@ -291,7 +291,7 @@ OPEN FILE "[Output_Directory]/Quantum_Computing_Principles_and_Applications_Repo
 
 ---
 
-### Template 2: Study Space Notes & Exam Question Bank Script (`.stw`)
+### Template 2: Study Space Notes & Exam Question Bank Script (`.stw` & Python)
 
 Save this file as `study_generator.stw` and run with: `stw study_generator.stw`
 
@@ -315,8 +315,8 @@ CRT FOLDER "[PLACEHOLDER_DESTINATION_DIR]"
 
 PRINT "Generating study notes and mind map for " + [PLACEHOLDER_SUBJECT_TOPIC]
 
-# 2. Execute StudySpace Notes & Mindmap workflow
-# Note: Handled via Python module invocation or inline STW configuration block
+# 2. Optional classroom ice-breaker while preparing notes
+TELL me Jokes --hindi-lang --Teacher&Students
 ```
 
 #### Python Equivalent Template (`generate_study_space.py`):
@@ -375,7 +375,7 @@ print(f"Question Bank Generated: {md_qb} | {pdf_qb}")
 
 ---
 
-### Template 3: Interactive Quiz & Assessment Engine Script (`.stw` / Python)
+### Template 3: Interactive Quiz & Assessment Engine Script (Python)
 
 ```python
 """STW Interactive Quiz Engine Script."""
@@ -556,7 +556,7 @@ PY VENV CREATE "[PLACEHOLDER_VENV_PATH]"
 PY VENV ACTIVATE "[PLACEHOLDER_VENV_PATH]"
 PY VENV INFO
 
-# 4. Install Required Package (Requires interactive YES confirmation)
+# 4. Install Required Package
 # PY INSTALL "[PLACEHOLDER_PACKAGE]"
 
 # 5. List Installed Packages
@@ -646,7 +646,7 @@ Save this file as `core_logic.stw` and run with: `stw core_logic.stw`
 ```stw
 # ==============================================================================
 # STW Lang 2.0 Template: Data Structures, Functions, and Control Flow Logic
-# Purpose: Demonstrates ASSIGNMENT, MANIPULATE DATA, DEF, IF, REPEAT, FOR EACH, WHILE.
+# Purpose: Demonstrates ASSIGNMENT, MANIPULATE DATA, FUNCTION, IF, REPEAT, FOR EACH, WHILE.
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -681,15 +681,15 @@ OVER
 # ------------------------------------------------------------------------------
 # 3. User-Defined Functions
 # ------------------------------------------------------------------------------
-DEF calculate_score(base_score, bonus)
+FUNCTION calculate_score WITH base_score, bonus
     SET final_score TO base_score * 2 + bonus
     RETURN final_score
-END DEF
+END FUNCTION
 
 # ------------------------------------------------------------------------------
 # 4. Conditional Logic & Function Calling
 # ------------------------------------------------------------------------------
-SET score TO calculate_score(10, 5)
+SET score TO CALL calculate_score WITH 10, 5
 
 IF score >= 25
     PRINT "High Score Achieved: " + score
@@ -708,7 +708,7 @@ FOR EACH skill IN skills_list
 END FOR
 
 PRINT "--- Fixed Count Loop ---"
-REPEAT 3
+REPEAT 3 TIMES
     PRINT "Executing loop iteration..."
 END REPEAT
 
@@ -720,8 +720,10 @@ WHILE counter > 0
 END WHILE
 
 # ------------------------------------------------------------------------------
-# 6. System Diagnostics & Banner
+# 6. Tweakable Fun & System Diagnostics
 # ------------------------------------------------------------------------------
+USE stwJokes
+TELL me Jokes --programming
 SHOW BANNER
 SYS INFO
 ```
@@ -734,7 +736,9 @@ SYS INFO
 |---|---|
 | **Run Script** | `stw my_script.stw` |
 | **Check Script Syntax** | `stw check my_script.stw` |
-| **Run Single Command** | `stw -c "RESEARCH \"Artificial Intelligence\""` |
+| **Run Research Command** | `stw -c "RESEARCH \"Artificial Intelligence\""` |
+| **Tell a Classroom Joke** | `stw -c "TELL me Jokes --hindi-lang --Teacher&Students"` |
+| **Toggle Sobha AI Refiner** | `stw -c "LLM STATUS"` |
 | **Launch Interactive Shell** | `stw` |
 | **Run Environment Doctor** | `stw -c "STW DOCTOR --FULL"` |
 | **Run Environment Doctor Repair** | `stw -c "STW DOCTOR --FIX"` |

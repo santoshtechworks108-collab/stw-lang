@@ -15,6 +15,8 @@ CANONICAL_MODULE_NAMES = {
     "stwpdfoperations": "stwPDFOperations",
     "stwpdfoperation": "stwPDFOperations",
     "stwstudyspace": "stwStudySpace",
+    "stwjokes": "stwJokes",
+    "stwjoke": "stwJokes",
 }
 
 MODULE_TYPES = {
@@ -22,6 +24,7 @@ MODULE_TYPES = {
     "stwWebOperations": ("web_operations", "STWWebOperations"),
     "stwPDFOperations": ("pdf_operations", "STWPDFOperations"),
     "stwStudySpace": ("study_space", "STWStudySpace"),
+    "stwJokes": ("jokes", "STWJokes"),
 }
 
 

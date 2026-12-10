@@ -11,3 +11,9 @@ outputs/
 api_token*
 *.token
 *.key
+
+# Local secrets & API tokens
+assets/pypi_api.txt
+*api*.txt
+.pypirc
+
