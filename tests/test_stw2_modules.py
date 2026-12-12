@@ -468,6 +468,44 @@ GEN Q&A AT "{qna_dir}"
             self.assertIn("Final Answer:", content)
             self.assertIn("Key Physics Formulas & Physical Constants", content)
 
+    def test_gen_quiz_command(self):
+        from stw_lang.scraper import Research, Source
+
+        source = Source("Photosynthesis", "https://example.com/plant", "Plants convert sunlight into energy.")
+        with patch("stw_lang.modules.study_space.research", return_value=Research("Photosynthesis", (source,))):
+            res = self.interpreter.execute_line('GEN QUIZ "Photosynthesis|Chapter 4|Biology" --grade8')
+            self.assertIn("=== STW Interactive Quiz Session ===", res.output)
+            self.assertIn("Topic:     Photosynthesis", res.output)
+            self.assertIn("Chapter:   Chapter 4", res.output)
+            self.assertIn("Subject:   Biology", res.output)
+            self.assertIn("Grade:     Class 8", res.output)
+            self.assertIn("Questions: 10", res.output)
+
+    def test_gen_quiz_command_interactive(self):
+        from stw_lang.scraper import Research, Source
+
+        prompts_received = []
+
+        class MockIO:
+            def input(self, prompt):
+                prompts_received.append(prompt)
+                return "A"
+
+            def print(self, text):
+                pass
+
+        source = Source("Photosynthesis", "https://example.com/plant", "Plants convert sunlight into energy.")
+        self.runtime.config.interactive = True
+        self.interpreter.io_handler = MockIO()
+
+        with patch("stw_lang.modules.study_space.research", return_value=Research("Photosynthesis", (source,))):
+            res = self.interpreter.execute_line('GEN QUIZ "Photosynthesis|Chapter 4|Biology" --grade8')
+            self.assertEqual(len(prompts_received), 10)
+            self.assertIn("Q1.", prompts_received[0])
+            self.assertIn("  A.", prompts_received[0])
+            self.assertIn("Answer (A-D): ", prompts_received[0])
+            self.assertIn("=== Quiz Performance Summary ===", res.output)
+
 
 if __name__ == "__main__":
     unittest.main()

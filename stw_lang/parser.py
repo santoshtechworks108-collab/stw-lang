@@ -202,8 +202,10 @@ class Parser:
         if token.is_keyword("DISPLAY"):
             return self._parse_display_statement()
 
-        # RUN FILE <path> [IN CURRENT]
-        if token.is_keyword("RUN") and self._peek(1).is_keyword("FILE"):
+        # RUN FILE <path> [IN CURRENT] / RUN <path> / STW RUN <path>
+        if (
+            token.is_keyword("RUN") and not self._peek(1).is_keyword("APPLICATION")
+        ) or (token.is_keyword("STW") and self._peek(1).is_keyword("RUN")):
             return self._parse_run_script_statement()
 
         # CALL <name> [WITH <args>]
@@ -532,8 +534,11 @@ class Parser:
         return DisplayNode(line=tok.line, expression=expr)
 
     def _parse_run_script_statement(self) -> RunScriptNode:
-        tok = self._advance()  # Skip RUN
-        if self._peek().is_keyword("FILE"):
+        tok = self._advance()  # Skip RUN or STW
+        if tok.is_keyword("STW"):
+            if self._peek().is_keyword("RUN"):
+                self._advance()  # Skip RUN
+        if self._peek().is_keyword("FILE") or self._peek().is_keyword("SCRIPT"):
             self._advance()
 
         path_tokens = []

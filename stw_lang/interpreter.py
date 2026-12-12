@@ -474,7 +474,10 @@ class Interpreter:
             return CommandResult()
 
         if isinstance(node, RunScriptNode):
-            script_path_str = evaluate_expression(node.script_path_expression, environment=self.runtime.current_env, interpreter=self, line=node.line)
+            try:
+                script_path_str = evaluate_expression(node.script_path_expression, environment=self.runtime.current_env, interpreter=self, line=node.line)
+            except Exception:
+                script_path_str = node.script_path_expression.strip('"\'')
             script_path = self.runtime.current_env.resolve_path(str(script_path_str))
             return self.run_script_file(script_path, in_current=node.in_current)
 

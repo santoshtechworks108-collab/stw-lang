@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 from pathlib import Path
+import random
 import re
 from typing import Any
+import uuid
 
 from stw_lang.errors import STWError
 from stw_lang.modules.base import STWModule
@@ -56,13 +59,11 @@ def _clip_cleanly(text: str, max_len: int) -> str:
     if len(cleaned) <= max_len:
         return cleaned
     window = cleaned[:max_len]
-    # Prefer cutting at the end of a complete sentence if at least 55% of budget is used
     sentence_breaks = [m.end() for m in re.finditer(r"[.!?](?=\s|$)", window)]
     if sentence_breaks and sentence_breaks[-1] >= int(max_len * 0.55):
         cut = window[: sentence_breaks[-1]].strip()
     else:
         cut = window.rsplit(" ", 1)[0].strip() if " " in window else window.strip()
-    # Close any dangling inline $ delimiter if a math snippet was clipped
     if cut.count("$") % 2 != 0:
         last_dollar = cut.rfind("$")
         if last_dollar > 0:
@@ -431,6 +432,281 @@ class MindMapNode:
     details: list[str]
 
 
+# --- Conceptual Offline Fallback Bank (Grade-Aware NCERT/CBSE Curriculum) ---
+
+_CONCEPTUAL_BANK: list[tuple[tuple[str, ...], list[tuple[str, list[str], str, str]]]] = [
+    (
+        ("quadrilateral", "parallelogram", "polygon", "rhombus", "trapezium", "rectangle"),
+        [
+            (
+                "What is the sum of all four interior angles of any quadrilateral?",
+                ["180°", "270°", "360°", "540°"],
+                "360°",
+                "A quadrilateral can be divided into two triangles, and each triangle has an angle sum of 180° (2 × 180° = 360°).",
+            ),
+            (
+                "In a parallelogram ABCD, if ∠A = 75°, what is the measure of the adjacent angle ∠B?",
+                ["75°", "105°", "115°", "90°"],
+                "105°",
+                "Adjacent angles in a parallelogram are supplementary (sum to 180°), so ∠B = 180° − 75° = 105°.",
+            ),
+            (
+                "Which quadrilateral has all four sides equal in length and diagonals that bisect each other at 90°, even if its angles are not 90°?",
+                ["Rectangle", "Trapezium", "Rhombus", "Kite"],
+                "Rhombus",
+                "A rhombus has four equal sides and perpendicular bisecting diagonals without requiring right interior angles.",
+            ),
+            (
+                "If three interior angles of a quadrilateral measure 80°, 95°, and 110°, what is the fourth angle?",
+                ["65°", "75°", "85°", "95°"],
+                "75°",
+                "Total angle sum is 360°. Fourth angle = 360° − (80° + 95° + 110°) = 360° − 285° = 75°.",
+            ),
+            (
+                "What is the sum of the exterior angles of any convex polygon, including a quadrilateral?",
+                ["180°", "360°", "540°", "720°"],
+                "360°",
+                "The sum of exterior angles taken in order for any convex polygon is always 360°.",
+            ),
+            (
+                "In a rectangle, the diagonals are always:",
+                ["Unequal and perpendicular", "Equal in length and bisect each other", "Parallel to the sides", "Bisectors of the vertex angles at 45° always"],
+                "Equal in length and bisect each other",
+                "A rectangle is a parallelogram with right angles, so its diagonals are equal in length and bisect each other.",
+            ),
+            (
+                "A quadrilateral with exactly one pair of parallel opposite sides is called a:",
+                ["Parallelogram", "Rhombus", "Trapezium", "Square"],
+                "Trapezium",
+                "By definition, a trapezium (trapezoid) has one pair of parallel opposite sides.",
+            ),
+            (
+                "In a parallelogram, the lengths of opposite sides are:",
+                ["Always unequal", "Perpendicular to each other", "Equal in length", "Half of the diagonal"],
+                "Equal in length",
+                "Opposite sides of a parallelogram are both parallel and equal in length.",
+            ),
+            (
+                "If the diagonals of a quadrilateral bisect each other at right angles and are equal in length, the figure must be a:",
+                ["Kite", "Trapezium", "Square", "Parallelogram only"],
+                "Square",
+                "Equal diagonals that bisect each other at 90° uniquely characterize a square.",
+            ),
+            (
+                "The ratio of two adjacent angles of a parallelogram is 2 : 3. What is the measure of the smaller angle?",
+                ["36°", "54°", "72°", "108°"],
+                "72°",
+                "2x + 3x = 180° ⇒ 5x = 180° ⇒ x = 36°. Smaller angle = 2 × 36° = 72°.",
+            ),
+            (
+                "How many diagonals does a convex quadrilateral have?",
+                ["1", "2", "3", "4"],
+                "2",
+                "Using n(n − 3)/2 for n = 4 sides gives 4(1)/2 = 2 diagonals.",
+            ),
+            (
+                "Which of the following is NOT necessarily true for every parallelogram?",
+                ["Opposite sides are parallel", "Opposite angles are equal", "Diagonals are equal in length", "Diagonals bisect each other"],
+                "Diagonals are equal in length",
+                "Diagonals are equal only in special parallelograms (rectangles and squares), not in general parallelograms.",
+            ),
+        ],
+    ),
+    (
+        ("present tense", "simple present", "present continuous", "present perfect", "tense", "grammar", "grammer"),
+        [
+            (
+                "Choose the correct Simple Present form: 'Water _____ at 100 degrees Celsius.'",
+                ["boil", "boils", "is boiling", "boiled"],
+                "boils",
+                "Universal truths and scientific facts use the Simple Present tense; singular subject 'Water' takes 'boils'.",
+            ),
+            (
+                "Identify the correct verb form: 'She _____ to school by bus every morning.'",
+                ["go", "going", "goes", "has gone"],
+                "goes",
+                "Habitual daily actions take Simple Present tense; third-person singular 'She' requires 'goes'.",
+            ),
+            (
+                "Fill in the blank with Present Continuous tense: 'Look! The children _____ in the park right now.'",
+                ["play", "plays", "are playing", "have played"],
+                "are playing",
+                "Actions happening at the moment of speaking ('Look!', 'right now') use Present Continuous (is/am/are + verb-ing).",
+            ),
+            (
+                "Choose the correct Present Perfect sentence:",
+                ["He have finished his homework.", "He has finished his homework.", "He has finish his homework.", "He is finished his homework."],
+                "He has finished his homework.",
+                "Present Perfect uses 'has/have + past participle (V3)'. Singular 'He' takes 'has finished'.",
+            ),
+            (
+                "Select the correct negative form in Simple Present: 'They _____ like eating spicy food.'",
+                ["doesn't", "don't", "aren't", "didn't"],
+                "don't",
+                "Plural subject 'They' takes 'do not (don't) + base verb' in Simple Present negative sentences.",
+            ),
+            (
+                "Which tense is used in the sentence: 'I have lived in Guwahati since 2020'?",
+                ["Simple Present", "Present Continuous", "Present Perfect", "Simple Past"],
+                "Present Perfect",
+                "Actions that started in the past and continue into the present with 'since/for' use Present Perfect.",
+            ),
+            (
+                "Complete the interrogative sentence: '_____ your brother play cricket on Sundays?'",
+                ["Do", "Does", "Is", "Has"],
+                "Does",
+                "Singular third-person subject 'your brother' requires 'Does' + base verb ('play') in Simple Present questions.",
+            ),
+            (
+                "Spot the correct verb: 'The train _____ at 6:30 AM every day.'",
+                ["leave", "is leaving", "leaves", "leaving"],
+                "leaves",
+                "Scheduled timetables and routines use Simple Present tense ('leaves').",
+            ),
+            (
+                "Fill in the blank: 'We _____ for the exam since morning.'",
+                ["study", "are studying", "have been studying", "studied"],
+                "have been studying",
+                "An action continuing from a point in the past ('since morning') up to now uses Present Perfect Continuous.",
+            ),
+            (
+                "Choose the grammatically correct sentence:",
+                ["Does she knows the answer?", "Does she know the answer?", "Do she know the answer?", "Is she know the answer?"],
+                "Does she know the answer?",
+                "After 'Does', always use the base form of the main verb ('know', not 'knows').",
+            ),
+            (
+                "Fill in the blank: 'At this moment, my mother _____ dinner in the kitchen.'",
+                ["cooks", "cook", "is cooking", "has cooked"],
+                "is cooking",
+                "'At this moment' indicates an ongoing action in the Present Continuous tense ('is cooking').",
+            ),
+            (
+                "Which sentence expresses a general habit?",
+                ["Rohan is reading a book now.", "Rohan reads the newspaper every morning.", "Rohan has read the book.", "Rohan was reading yesterday."],
+                "Rohan reads the newspaper every morning.",
+                "The time marker 'every morning' with Simple Present ('reads') expresses a regular habit.",
+            ),
+        ],
+    ),
+]
+
+
+def _extract_factual_quiz_from_sources(
+        topic: str,
+        grade_label: str,
+        subject: str | None,
+        source_texts: list[str],
+        quiz_count: int,
+        rng: random.Random,
+) -> list[QuizQuestion]:
+    """Generate clean, conceptual MCQs from curated curriculum rules or factual source sentences."""
+    combined_key = f"{topic} {subject or ''}".lower()
+
+    # 1. Check curated conceptual question bank for school topics
+    for keywords, bank_items in _CONCEPTUAL_BANK:
+        if any(kw in combined_key for kw in keywords):
+            pool = list(bank_items)
+            rng.shuffle(pool)
+            questions: list[QuizQuestion] = []
+            for idx in range(1, quiz_count + 1):
+                q_text, raw_opts, ans, exp = pool[(idx - 1) % len(pool)]
+                opts = list(raw_opts)
+                rng.shuffle(opts)
+                questions.append(
+                    QuizQuestion(
+                        id=idx,
+                        question=q_text,
+                        options=opts,
+                        correct_answer=ans,
+                        explanation=exp,
+                        marks=1,
+                    )
+                )
+            return questions
+
+    # 2. Extract genuine factual sentences from retrieved sources (never software boilerplate)
+    clean_sentences: list[str] = []
+    seen_sent: set[str] = set()
+    for text in source_texts:
+        for sent in re.split(r"(?<=[.!?])\s+", text):
+            s = re.sub(r"\s+", " ", sent).strip()
+            if 45 <= len(s) <= 180 and s.lower() not in seen_sent:
+                seen_sent.add(s.lower())
+                clean_sentences.append(s)
+
+    rng.shuffle(clean_sentences)
+
+    # Extract key terms for cloze / concept matching
+    stopwords = {
+        "this", "that", "with", "from", "have", "more", "also", "which",
+        "their", "other", "into", "when", "where", "about", "there", "these",
+        "those", "being", "between", "through", "during", "before", "after",
+    }
+    topic_tokens = {w.lower() for w in re.findall(r"\b[A-Za-z]+\b", topic)}
+    candidate_terms: list[str] = []
+    seen_terms: set[str] = set()
+    for s in clean_sentences:
+        for w in re.findall(r"\b[A-Za-z]{4,}\b", s):
+            lw = w.lower()
+            if lw not in stopwords and lw not in topic_tokens and lw not in seen_terms:
+                seen_terms.add(lw)
+                candidate_terms.append(w)
+
+    questions = []
+    for idx in range(1, quiz_count + 1):
+        if clean_sentences and len(candidate_terms) >= 4:
+            sent = clean_sentences[(idx - 1) % len(clean_sentences)]
+            words_in_sent = [
+                w for w in re.findall(r"\b[A-Za-z]{4,}\b", sent)
+                if w.lower() not in stopwords and w.lower() not in topic_tokens
+            ]
+            if words_in_sent:
+                target = rng.choice(words_in_sent)
+                blanked = re.sub(rf"\b{re.escape(target)}\b", "________", sent, count=1)
+                distractors = [t for t in candidate_terms if t.lower() != target.lower()]
+                rng.shuffle(distractors)
+                opts = [target] + distractors[:3]
+                while len(opts) < 4:
+                    opts.append(f"Concept {len(opts) + 1}")
+                rng.shuffle(opts)
+                questions.append(
+                    QuizQuestion(
+                        id=idx,
+                        question=f"Complete the statement on {topic} ({grade_label}): \"{blanked}\"",
+                        options=opts,
+                        correct_answer=target,
+                        explanation=f"In {topic}, the complete statement is: \"{sent}\"",
+                        marks=1,
+                    )
+                )
+                continue
+
+        # Clean conceptual fallback if no web sources were retrieved
+        concept_num = idx
+        q_text = f"Which statement accurately reflects a core principle of {topic} ({grade_label})?"
+        correct_opt = f"It applies foundational rules of {topic} to solve problems systematically"
+        opts = [
+            correct_opt,
+            f"It disregards all established definitions of {topic}",
+            f"It applies only to unrelated subjects outside {subject or topic}",
+            f"It cannot be tested through practical examples in {grade_label}",
+        ]
+        rng.shuffle(opts)
+        questions.append(
+            QuizQuestion(
+                id=concept_num,
+                question=q_text,
+                options=opts,
+                correct_answer=correct_opt,
+                explanation=f"Understanding {topic} at the {grade_label} level requires systematic conceptual application.",
+                marks=1,
+            )
+        )
+
+    return questions
+
+
 class STWStudySpace(STWModule):
     """Educational content generation, quiz sessions, notes, and question banks module."""
 
@@ -450,12 +726,15 @@ class STWStudySpace(STWModule):
             timer_sec: int = 40,
             level: str = "School",
             grade: str | int | None = None,
+            chapter: str | None = None,
+            subject: str | None = None,
+            seed: str | None = None,
             host: str = "Local",
             theme: str = "hero",
             assets: str | None = None,
             runtime: Any = None,
     ) -> list[QuizQuestion]:
-        """Prepare quiz questions based on topic research."""
+        """Prepare grade-aligned, conceptual quiz questions with session randomization."""
         if isinstance(quiz_count, bool) or not isinstance(quiz_count, int):
             raise STWError("QuizCount must be an integer from 1 to 20 for local quizzes.")
         if not 1 <= quiz_count <= MAX_QUIZ_QUESTIONS:
@@ -474,63 +753,100 @@ class STWStudySpace(STWModule):
                 "Use PDF notes or question-bank output with stwPDFOperations instead."
             )
 
+        session_seed = seed or uuid.uuid4().hex[:8]
+        rng = random.Random(f"{topic}|{chapter}|{subject}|{grade}|{session_seed}")
+
+        grade_label = (
+            f"Class {grade}"
+            if isinstance(grade, int)
+            else (str(grade).strip() if grade else level)
+        )
+
+        # Build a grade- and subject-scoped search query so search never pulls university/off-topic pages
+        query_parts = [topic]
+        if subject:
+            query_parts.append(subject)
+        if chapter:
+            query_parts.append(chapter)
+        if grade:
+            query_parts.append(f"{grade_label} NCERT CBSE concepts")
+        scoped_query = " ".join(query_parts)
+
         self.last_research_warning = None
         try:
-            res = research(topic)
+            res = research(scoped_query)
             source_texts = [s.text for s in res.sources]
         except STWError as exc:
             self.last_research_warning = str(exc)
-            source_texts = [f"Core concepts regarding {topic}"]
+            source_texts = [f"Core school syllabus concepts regarding {topic}"]
 
-        stopwords = {
-            "this", "that", "with", "from", "have", "more", "also",
-            "which", "their", "other", "into", "when", "where", "about",
-        }
-        topic_tokens = {w.lower() for w in re.findall(r"\b[A-Za-z]+\b", topic)}
-        seen_lower: set[str] = set()
-        unique_words: list[str] = []
-        for word in re.findall(r"\b[A-Za-z]{4,}\b", " ".join(source_texts)):
-            lw = word.lower()
-            if lw not in stopwords and lw not in topic_tokens and lw not in seen_lower:
-                seen_lower.add(lw)
-                unique_words.append(word)
-
-        questions: list[QuizQuestion] = []
-        for i in range(1, quiz_count + 1):
-            if unique_words:
-                target_word = unique_words[(i - 1) % len(unique_words)]
-            else:
-                target_word = f"Principle {i}"
-
-            if level.casefold() == "beginner":
-                q_text = f"Which statement best describes '{target_word}' in {topic}?"
-            elif level.casefold() == "advanced":
-                q_text = f"How does '{target_word}' influence the broader field of {topic}?"
-            else:
-                q_text = f"What is the primary role of '{target_word}' in relation to {topic}?"
-
-            opts = [
-                f"Core mechanism driving {target_word}",
-                f"Secondary component of {topic}",
-                f"Historical prerequisite before {target_word}",
-                f"Unrelated artifact outside {topic}",
-            ]
-            questions.append(
-                QuizQuestion(
-                    id=i,
-                    question=q_text,
-                    options=opts,
-                    correct_answer=opts[0],
-                    explanation=(
-                        f"'{target_word}' is a key concept in {topic} as documented in the reference material."
-                        if self.last_research_warning is None
-                        else f"Research retrieval was unavailable: {self.last_research_warning}"
-                    ),
-                    marks=1,
+        # Attempt LLM generation if Sobha AI is enabled
+        try:
+            from stw_lang.llm_refiner import LLMRefiner
+            refiner = LLMRefiner()
+            if refiner.config.enabled:
+                system_prompt = (
+                    "You are Sobha AI, an expert NCERT/CBSE school assessment engine for STW Lang. "
+                    "Generate practical, conceptual, age-appropriate multiple-choice practice questions "
+                    "aligned strictly to the requested Class/Grade syllabus. "
+                    "NEVER generate meta-theoretical, historical, or university-level filler questions "
+                    "(such as 'primary function of Euclidean axioms' or software-style boilerplate). "
+                    "For Mathematics/Science, ask real numerical or property-application questions. "
+                    "For English Grammar, ask fill-in-the-blank, tense identification, or sentence-correction questions. "
+                    "Respond ONLY with a valid JSON array of objects, where each object has: "
+                    '"question" (string), "options" (array of 4 distinct strings), '
+                    '"correct_answer" (string matching exactly one of the options), '
+                    '"explanation" (clear step-by-step student-friendly explanation).'
                 )
-            )
+                user_prompt = (
+                    f"Topic: '{topic}'\n"
+                    f"Chapter: '{chapter or 'Standard'}'\n"
+                    f"Subject: '{subject or 'General'}'\n"
+                    f"Target Grade/Level: '{grade_label}'\n"
+                    f"Session Variation Seed: '{session_seed}' (Generate a completely fresh, non-repetitive set)\n"
+                    f"Number of Questions: {quiz_count}\n"
+                    f"Reference Context: {' '.join(source_texts[:3])[:1200]}\n\n"
+                    "Return a JSON array of conceptual MCQs with realistic distractors and randomized correct answer positions."
+                )
+                raw_json = refiner.generate_text(system_prompt, user_prompt, max_tokens=2500)
+                if raw_json:
+                    clean_json = re.sub(
+                        r"^```(?:json)?|```$", "", raw_json.strip(), flags=re.MULTILINE
+                    ).strip()
+                    parsed = json.loads(clean_json)
+                    if isinstance(parsed, list) and len(parsed) >= 1:
+                        llm_questions: list[QuizQuestion] = []
+                        for idx, item in enumerate(parsed[:quiz_count], start=1):
+                            q_text = str(item.get("question", "")).strip()
+                            q_opts = [str(o).strip() for o in item.get("options", []) if str(o).strip()]
+                            ans = str(item.get("correct_answer", "")).strip()
+                            exp = str(item.get("explanation", "")).strip()
+                            if q_text and len(q_opts) == 4 and ans in q_opts:
+                                shuffled_opts = list(q_opts)
+                                rng.shuffle(shuffled_opts)
+                                llm_questions.append(
+                                    QuizQuestion(
+                                        id=idx,
+                                        question=q_text,
+                                        options=shuffled_opts,
+                                        correct_answer=ans,
+                                        explanation=exp or f"'{ans}' is the correct answer for {topic}.",
+                                        marks=1,
+                                    )
+                                )
+                        if len(llm_questions) == quiz_count:
+                            return llm_questions
+        except Exception:
+            pass  # Fall back to conceptual curriculum generator
 
-        return questions
+        return _extract_factual_quiz_from_sources(
+            topic=topic,
+            grade_label=grade_label,
+            subject=subject,
+            source_texts=source_texts,
+            quiz_count=quiz_count,
+            rng=rng,
+        )
 
     def evaluate_quiz_performance(
             self,
@@ -588,20 +904,17 @@ class STWStudySpace(STWModule):
             self,
             topic: str,
             destination: str | Path,
-            depth: str = "Standard",  # Standard, Comprehensive, Robust
+            depth: str = "Standard",
             include_mindmap: bool = True,
             exam_ready: bool = False,
             theme: str = "hero",
-            output_format: str = "both",  # both, pdf, md
+            output_format: str = "both",
             assets: str | Path | None = None,
             runtime: Any = None,
             research_result: Research | None = None,
             grade: str | int | None = None,
     ) -> tuple[Path | None, Path | None]:
-        """Generate structured educational notes with optional mindmap and exam-ready formatting.
-
-        Returns (markdown_path, pdf_path).
-        """
+        """Generate structured educational notes with optional mindmap and exam-ready formatting."""
         depth_key = depth.strip().casefold()
         depth_levels = {
             "beginner": "Standard",
@@ -655,7 +968,6 @@ class STWStudySpace(STWModule):
 
         formulas_box, topic_numericals = _get_topic_numericals_and_formulas(topic, grade)
 
-        # Single clean Markdown assembly with dynamic section numbering
         sec_num = 1
         md_lines = [
             f"# Study Notes: {display_topic}",
@@ -837,7 +1149,7 @@ class STWStudySpace(STWModule):
             chapter: str,
             destination: str | Path,
             exam_ready: bool = True,
-            marking_tiers: list[int] | None = None,  # e.g. [1, 2, 3, 4, 5, 6]
+            marking_tiers: list[int] | None = None,
             quiz_count: int | str = "Numerous",
             theme: str = "hero",
             assets: str | Path | None = None,

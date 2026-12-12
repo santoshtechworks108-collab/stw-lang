@@ -1,5 +1,23 @@
 # Changelog - STW Lang
 
+## [2.1.0] - Interactive Quiz Generator & Global CLI Release
+
+### New Features & Enhancements
+- **Automated Global CLI Registration**: `pip install stw-lang` and `pip install --upgrade stw-lang` automatically register the `stw` console script globally across Command Prompt, PowerShell, Bash, and Zsh.
+- **Interactive Quiz Generator (`GEN QUIZ`)**:
+  - Added `GEN QUIZ "<Topic>|<Chapter>|<Subject>" [--grade6 ... --grade12]` custom command.
+  - Interactive 10-question quiz sessions with randomized option order (A-D).
+  - Detailed post-quiz answer key review displaying User Answer, Correct Answer, and Explanations.
+  - Added "Powered by Santosh TechWorks" branding on quiz headers and performance summaries.
+- **Enhanced File Operations**:
+  - Full multiline string literal support in `Lexer._scan_string()` for `APPEND` and `WRITE` commands.
+  - Fixed empty string handling (`WITH ""`) in `handle_append_file` and `handle_write_file`.
+  - Improved string escape sequence (`\n`, `\t`) decoding across quoted and unquoted parameters in `_decode()`.
+- **Script & Path Resolution Fixes**:
+  - Expanded `Parser` statement rules to parse `STW RUN <script>`, `RUN <script>`, and `RUN SCRIPT <script>`.
+  - Added unquoted script path fallback handling in `RunScriptNode`.
+  - Added `subcommand == "run"` argument validation in `stw_lang.cli`.
+
 ## [2.0.1] - Security & Reliability Audit Release
 
 ### Security Improvements

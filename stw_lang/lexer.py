@@ -166,12 +166,18 @@ class Lexer:
                     value = "".join(value_chars)
                 return Token(TokenType.STRING, value, start_line, start_col, raw=raw)
             if char == "\n":
-                break
+                raw_chars.append(self._advance())
+                chars.append("\n")
+                continue
             if char == "\\":
                 raw_chars.append(self._advance())
                 next_char = self._peek()
-                if not next_char or next_char == "\n":
+                if not next_char:
                     break
+                if next_char == "\n":
+                    raw_chars.append(self._advance())
+                    chars.append("\n")
+                    continue
                 raw_chars.append(self._advance())
                 if next_char == "n":
                     chars.append("\n")

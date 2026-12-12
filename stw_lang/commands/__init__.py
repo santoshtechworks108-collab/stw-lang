@@ -13,7 +13,9 @@ from stw_lang.commands.workflow_commands import register_workflow_commands
 from stw_lang.registry import CommandRegistry
 
 
-def register_all_commands(registry: CommandRegistry) -> None:
+def register_all_commands(registry: CommandRegistry | None = None) -> CommandRegistry:
+    if registry is None:
+        registry = CommandRegistry.get_instance()
     register_file_commands(registry)
     register_system_commands(registry)
     register_web_commands(registry)
@@ -22,3 +24,4 @@ def register_all_commands(registry: CommandRegistry) -> None:
     register_ui_commands(registry)
     register_workflow_commands(registry)
     register_fun_commands(registry)
+    return registry

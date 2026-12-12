@@ -200,6 +200,29 @@ PRINT "Value is " + x
             res2 = self.interpreter.execute_line(f'READ "{fpath}"')
             self.assertIn("STW 1.x compat", res2.output)
 
+    def test_append_and_stw_run_fixes(self):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            fpath = Path(tmp_dir) / "append_test.txt"
+            fpath.write_text("Line 1\n", encoding="utf-8")
+
+            # Multiline string append
+            res1 = self.interpreter.execute_line(f'APPEND "{fpath}" WITH "\nLine 2\nLine 3"')
+            self.assertIn("Appended", res1.output)
+            self.assertEqual(fpath.read_text(encoding="utf-8"), "Line 1\n\nLine 2\nLine 3")
+
+            # Empty string append
+            res2 = self.interpreter.execute_line(f'APPEND "{fpath}" WITH ""')
+            self.assertIn("Appended", res2.output)
+
+            # STW RUN execution
+            sub_script = Path(tmp_dir) / "sub.stw"
+            sub_script.write_text('PRINT "Subscript executed"', encoding="utf-8")
+            res3 = self.interpreter.execute_line(f'STW RUN "{sub_script}"')
+            self.assertIn("Subscript executed", res3.output)
+
+            res4 = self.interpreter.execute_line(f'RUN "{sub_script}"')
+            self.assertIn("Subscript executed", res4.output)
+
 
 if __name__ == "__main__":
     unittest.main()

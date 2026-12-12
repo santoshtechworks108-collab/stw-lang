@@ -77,6 +77,9 @@ def main(argv: list[str] | None = None) -> int:
                 console.print(Text(result.output))
             return 0
 
+        if subcommand == "run" and not parsed.script:
+            raise STWError("The 'run' command requires a .stw script file.")
+
         # 'check' subcommand syntax validation
         if subcommand == "check":
             if not parsed.script:

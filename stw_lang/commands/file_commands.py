@@ -16,12 +16,15 @@ _QUOTED = r'(?:"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')'
 
 def _decode(value: str, *, content: bool = False, env: Any = None) -> str:
     value = value.strip()
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+    is_quoted = len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}
+    if is_quoted:
         body = value[1:-1]
         body = re.sub(r"\\([\\\"'])", r"\1", body)
         if content:
             body = body.replace("\\n", "\n").replace("\\t", "\t")
         value = body
+    elif content:
+        value = value.replace("\\n", "\n").replace("\\t", "\t")
 
     if env is not None:
         def replace_var(m: re.Match) -> str:
@@ -75,8 +78,8 @@ def handle_crt_folder(env: Any, raw_args: str = "", match: Any = None, **kwargs)
 def handle_write_file(env: Any, raw_args: str = "", match: Any = None, **kwargs) -> Any:
     from stw_lang.parser import CommandResult
 
-    m = match or re.fullmatch(r"WRITE\s+(" + _VALUE + r")\s+WITH\s+(.+)", f"WRITE {raw_args}".strip(), flags=re.IGNORECASE | re.DOTALL)
-    if not m or not m.group(1) or not m.group(2):
+    m = match or re.fullmatch(r"WRITE\s+(" + _VALUE + r")\s+WITH\s+(.*)", f"WRITE {raw_args}".strip(), flags=re.IGNORECASE | re.DOTALL)
+    if not m or not m.group(1) or m.group(2) is None:
         raise STWError('Syntax error in WRITE. Usage: WRITE <filename> WITH <content>')
     filename = _decode(m.group(1), env=env)
     content = _decode(m.group(2), content=True, env=env)
@@ -87,8 +90,8 @@ def handle_write_file(env: Any, raw_args: str = "", match: Any = None, **kwargs)
 def handle_append_file(env: Any, raw_args: str = "", match: Any = None, **kwargs) -> Any:
     from stw_lang.parser import CommandResult
 
-    m = match or re.fullmatch(r"APPEND\s+(" + _VALUE + r")\s+WITH\s+(.+)", f"APPEND {raw_args}".strip(), flags=re.IGNORECASE | re.DOTALL)
-    if not m or not m.group(1) or not m.group(2):
+    m = match or re.fullmatch(r"APPEND\s+(" + _VALUE + r")\s+WITH\s+(.*)", f"APPEND {raw_args}".strip(), flags=re.IGNORECASE | re.DOTALL)
+    if not m or not m.group(1) or m.group(2) is None:
         raise STWError('Syntax error in APPEND. Usage: APPEND <filename> WITH <content>')
     filename = _decode(m.group(1), env=env)
     content = _decode(m.group(2), content=True, env=env)

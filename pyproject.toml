@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stw-lang"
-version = "2.0.3"
+version = "2.1.0"
 description = "Human-friendly automation language and CLI by Santosh TechWorks"
 readme = "README.md"
 requires-python = ">=3.10"
